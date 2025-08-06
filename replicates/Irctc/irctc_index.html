@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>IRCTC Ticket Booking</title>
+  <style>
+    body {
+      font-family: Arial;
+      background-color: #e0f7fa;
+      padding: 20px;
+    }
+    h2 {
+      text-align: center;
+      color: #00796b;
+    }
+    .form-container {
+      background-color: #ffffff;
+      padding: 20px;
+      margin: auto;
+      width: 400px;
+      border-radius: 10px;
+      box-shadow: 0px 0px 10px #aaa;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 10px;
+      background-color: #00796b;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>IRCTC Ticket Booking</h2>
+  <div class="form-container">
+    <form>
+      <label for="name">Passenger Name:</label>
+      <input type="text" id="name" name="name">
+
+      <label for="age">Age:</label>
+      <input type="number" id="age" name="age">
+
+      <label for="gender">Gender:</label>
+      <select id="gender" name="gender">
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+      </select>
+
+      <label for="from">From Station:</label>
+      <input type="text" id="from" name="from">
+
+      <label for="to">To Station:</label>
+      <input type="text" id="to" name="to">
+
+      <label for="date">Journey Date:</label>
+      <input type="date" id="date" name="date">
+
+      <label for="class">Class:</label>
+      <select id="class" name="class">
+        <option>General</option>
+        <option>Sleeper</option>
+        <option>3AC</option>
+        <option>2AC</option>
+        <option>1AC</option>
+      </select>
+
+      <button type="submit">Book Ticket</button>
+    </form>
+  </div>
+</body>
+</html>
