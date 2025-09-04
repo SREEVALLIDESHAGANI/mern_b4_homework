@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Account System</title>
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+  }
+  .outer-container{
+    border: 1px red solid;
+    padding:20px;
+    width:420px;   /* wide enough for one row */
+    margin-left:auto; 
+    margin-right:30px;  /* space from right edge */
+ /* box model left side */
+    margin-top:30px;
+  }
+  .inner-container{
+    border:3px green solid;
+    padding:15px;
+  }
+  .heading-container{
+    border:2px blue solid;
+    text-align: center;
+    margin-bottom: 15px;
+  }
+  .text-container{
+    border:2px rgb(0, 191, 255) solid;
+    padding:15px;
+    margin-bottom: 10px;
+  }
+  input{
+    padding:10px;
+    margin-bottom:10px;
+    width: 90%;
+  }
+  button{
+    padding:10px;
+    margin-top:10px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-weight: bold;
+  }
+  /* Social buttons in one row */
+  .social-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+  }
+  .social-buttons button {
+    flex: 1;
+    margin: 0 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  /* Different colors for each button */
+  .google { background: #db4437; }
+  .github { background: #333; }
+  .linkedin { background: #0077b5; }
+  .facebook { background: #1877f2; }
+  
+  .hidden { display: none; }
+  a { color: blue; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<div class="outer-container">
+  <div class="inner-container">
+
+    <!-- Social Buttons (Common for all forms) -->
+    <div class="social-buttons">
+      <button class="google"><i class="fab fa-google"></i> Google</button>
+      <button class="github"><i class="fab fa-github"></i> GitHub</button>
+      <button class="linkedin"><i class="fab fa-linkedin"></i> LinkedIn</button>
+      <button class="facebook"><i class="fab fa-facebook"></i> Facebook</button>
+    </div>
+    <p style="text-align:center;">or</p>
+    
+    <!-- Register Form -->
+    <div id="registerForm">
+      <div class="heading-container">
+        <h2>Create Your Account</h2>
+      </div>
+      <div class="text-container">
+        <label>First Name</label><br>
+        <input type="text"><br>
+        <label>Last Name</label><br>
+        <input type="text"><br>
+        <label>Email</label><br>
+        <input type="email"><br>
+        <label>Password</label><br>
+        <input type="password"><br>
+        <button style="background: green;" onclick="showSignIn()">Create Account</button>
+      </div>
+      <p>Already have an account? <a onclick="showSignIn()">Sign in</a></p>
+    </div>
+
+    <!-- Sign In Form -->
+    <div id="signInForm" class="hidden">
+      <div class="heading-container">
+        <h2>Sign In</h2>
+      </div>
+      <div class="text-container">
+        <label>Email</label><br>
+        <input type="email"><br>
+        <label>Password</label><br>
+        <input type="password"><br>
+        <button style="background: blue;">Sign In</button>
+      </div>
+      <p>Don't have an account? <a onclick="showRegister()">Register</a></p>
+      <p><a onclick="showReset()">Forgot Password?</a></p>
+    </div>
+
+    <!-- Reset Password Form -->
+    <div id="resetForm" class="hidden">
+      <div class="heading-container">
+        <h2>Reset Your Password</h2>
+      </div>
+      <div class="text-container">
+        <label>Enter your email</label><br>
+        <input type="email"><br>
+        <button style="background: orange;" onclick="backToSignIn()">Send Reset Link</button>
+      </div>
+      <p><a onclick="backToSignIn()">Back to Sign In</a></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  function showRegister() {
+    document.getElementById("registerForm").classList.remove("hidden");
+    document.getElementById("signInForm").classList.add("hidden");
+    document.getElementById("resetForm").classList.add("hidden");
+  }
+  function showSignIn() {
+    document.getElementById("signInForm").classList.remove("hidden");
+    document.getElementById("registerForm").classList.add("hidden");
+    document.getElementById("resetForm").classList.add("hidden");
+  }
+  function showReset() {
+    document.getElementById("resetForm").classList.remove("hidden");
+    document.getElementById("registerForm").classList.add("hidden");
+    document.getElementById("signInForm").classList.add("hidden");
+  }
+  function backToSignIn() {
+    showSignIn();
+  }
+</script>
+
+</body>
+</html>
+
+
